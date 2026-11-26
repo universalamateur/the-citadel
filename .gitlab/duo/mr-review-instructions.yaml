@@ -1,0 +1,17 @@
+instructions:
+  - name: architecture-consistency
+    fileFilters:
+      - "**/*.md"
+      - "**/*.yaml"
+      - "**/*.yml"
+      - "**/*.json"
+      - "!**/*.lock"
+    instructions: |
+      Review this repository as an architecture and specification repo, not an implementation repo.
+      Focus on:
+      - consistency between README.md, The Citadel Technical Specification.md, and The Citadel Kickoff Conversation and Reasoning Log.md
+      - whether changes weaken the explicit boundary between router, admission, orchestrator, and execution daemon
+      - whether networking, secret lifecycles, and forge permissions remain zero-trust by default
+      - whether the text implies an implementation exists when the repository only contains design artifacts
+      - whether new defaults or tradeoffs are recorded in the reasoning log when they affect the normative spec
+      Flag contradictions, missing rationale, and any drift between repo scaffolding and the documented state.

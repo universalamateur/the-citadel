@@ -1,0 +1,19 @@
+{
+  "_docs": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_clients/",
+  "_description": "MCP server configuration for this architecture repository. Keep this conservative unless the repo gains explicit external tooling requirements.",
+  "mcpServers": {
+    "_example_stdio": {
+      "_comment": "Remove underscore prefix to activate. stdio type: local executable.",
+      "type": "stdio",
+      "command": "/path/to/mcp-server",
+      "args": [],
+      "approvedTools": true
+    },
+    "_example_http": {
+      "_comment": "Remove underscore prefix to activate. http type: remote server.",
+      "type": "http",
+      "url": "http://localhost:3000/mcp",
+      "approvedTools": true
+    }
+  }
+}

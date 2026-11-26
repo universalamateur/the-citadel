@@ -1,0 +1,4 @@
+interface:
+  display_name: "Citadel Architecture"
+  short_description: "Maintain Citadel architecture docs"
+  default_prompt: "Use $citadel-architecture to update the Citadel architecture documentation while keeping the spec, reasoning log, and README aligned."

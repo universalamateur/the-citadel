@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "GitLab.gitlab-workflow",
+    "DavidAnson.vscode-markdownlint",
+    "yzhang.markdown-all-in-one",
+    "redhat.vscode-yaml"
+  ]
+}

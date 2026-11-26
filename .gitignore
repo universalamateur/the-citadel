@@ -1,0 +1,41 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.secret
+*.token
+
+# Editor
+.idea/
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Build
+*.egg-info/
+dist/
+build/
+
+# Logs and temp
+*.log
+tmp/
+temp/
+
+# Local working files (plans, analysis, testing — not committed)
+.local/

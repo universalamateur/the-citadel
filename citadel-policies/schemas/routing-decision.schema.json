@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citadel.dev/schemas/routing-decision.schema.json",
+  "title": "RoutingDecision",
+  "description": "Non-authoritative structured output emitted by the semantic router",
+  "type": "object",
+  "required": [
+    "request_id",
+    "intent",
+    "agent_topology",
+    "runtime_profile_ref",
+    "egress_profile_ref",
+    "secret_profile_ref",
+    "source_ref",
+    "expected_outputs",
+    "timeout_seconds",
+    "confidence"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^req_[0-9A-Za-z]+$",
+      "description": "Unique request identifier"
+    },
+    "intent": {
+      "type": "string",
+      "description": "Classified intent (e.g., implement_bugfix, security_review)"
+    },
+    "agent_topology": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "Proposed sub-agent roles"
+    },
+    "runtime_profile_ref": {
+      "type": "string",
+      "description": "Reference to a runtime profile in the policy repository"
+    },
+    "egress_profile_ref": {
+      "type": "string",
+      "description": "Reference to an egress profile in the policy repository"
+    },
+    "secret_profile_ref": {
+      "type": "string",
+      "description": "Reference to a secret profile in the policy repository"
+    },
+    "source_ref": {
+      "type": "object",
+      "required": ["repo", "git_ref"],
+      "properties": {
+        "repo": { "type": "string" },
+        "git_ref": { "type": "string" }
+      }
+    },
+    "expected_outputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Expected output artifact types"
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 7200,
+      "description": "Maximum task execution time"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Router's confidence in the classification"
+    }
+  },
+  "additionalProperties": false
+}

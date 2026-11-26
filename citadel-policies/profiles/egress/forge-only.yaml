@@ -1,0 +1,6 @@
+version: 1
+name: forge-only
+targets:
+  - host: gitlab.example.com
+    ports: [443]
+    purpose: forge

@@ -1,0 +1,21 @@
+# .gitlab/duo/agent-config.yml
+# Configures the execution environment for GitLab Duo Agent Platform flows.
+# Docs: https://docs.gitlab.com/user/duo_agent_platform/flows/execution/
+#
+# This repository is currently documentation-first. Keep the execution environment
+# intentionally light until runtime code is added.
+#
+# image: alpine:3.20
+#
+# setup_script:
+#   - apk add --no-cache git
+#
+# cache:
+#   paths:
+#     - .cache/
+#
+# network_policy:
+#   include_recommended_allowed: true
+#   allowed_domains:
+#     - docs.gitlab.com
+#     - openbao.org

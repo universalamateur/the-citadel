@@ -1,0 +1,14 @@
+version: 1
+name: default-admission
+rules:
+  confidence_threshold: 0.5
+  max_timeout_seconds: 7200
+  protected_branch_patterns:
+    - "main"
+    - "master"
+    - "release/*"
+  readonly_intents:
+    - "security_review"
+    - "code_analysis"
+    - "documentation_review"
+    - "dependency_audit"

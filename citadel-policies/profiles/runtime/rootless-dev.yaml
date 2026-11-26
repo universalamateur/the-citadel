@@ -1,0 +1,15 @@
+version: 1
+name: rootless-dev
+runtime: rootless
+cpu: "2"
+memory_mb: 4096
+pids_limit: 512
+read_only_root: true
+tmpfs:
+  - path: /run/citadel/secrets
+    size_mb: 32
+  - path: /tmp
+    size_mb: 512
+capabilities: []
+hard_timeout_seconds: 1800
+allow_nested_container: false

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citadel.dev/schemas/task-envelope.schema.json",
+  "title": "TaskEnvelope",
+  "description": "Canonical, signed task description accepted by policy and executable by the runtime",
+  "type": "object",
+  "required": [
+    "task_id",
+    "request_id",
+    "router_decision_hash",
+    "policy_version",
+    "agent_topology",
+    "runtime_profile_ref",
+    "egress_profile_ref",
+    "secret_profile_ref",
+    "forge_profile_ref",
+    "resource_class",
+    "timeout_seconds",
+    "heartbeat_ttl_seconds",
+    "source",
+    "approval_mode",
+    "expected_outputs",
+    "admission_actions",
+    "signature"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "pattern": "^task_[0-9A-Za-z]+$"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^req_[0-9A-Za-z]+$"
+    },
+    "router_decision_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "policy_version": {
+      "type": "string",
+      "description": "Git commit ref of the active policy"
+    },
+    "agent_topology": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "runtime_profile_ref": { "type": "string" },
+    "egress_profile_ref": { "type": "string" },
+    "secret_profile_ref": { "type": "string" },
+    "forge_profile_ref": { "type": "string" },
+    "resource_class": {
+      "type": "string",
+      "enum": ["small", "medium", "large"]
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 7200
+    },
+    "heartbeat_ttl_seconds": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 300,
+      "default": 60
+    },
+    "source": {
+      "type": "object",
+      "required": ["repo", "base_ref", "base_sha"],
+      "properties": {
+        "repo": { "type": "string" },
+        "base_ref": { "type": "string" },
+        "base_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" }
+      }
+    },
+    "approval_mode": {
+      "type": "string",
+      "enum": ["auto", "manual", "pending_approval"]
+    },
+    "expected_outputs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "admission_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string" },
+          "original": { "type": "string" },
+          "effective": { "type": "string" },
+          "code": { "type": "string" }
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "required": ["alg", "kid", "sig"],
+      "properties": {
+        "alg": { "type": "string", "const": "Ed25519" },
+        "kid": { "type": "string", "description": "SHA-256 of public key bytes" },
+        "sig": { "type": "string", "description": "Base64-encoded Ed25519 signature" }
+      }
+    }
+  },
+  "additionalProperties": false
+}
